@@ -1,7 +1,5 @@
 # Trainer-Assist Teaching Copilot
 
-﻿# Trainer-Assist Teaching Copilot
-
 A local-first, PII-free, and explainable backend service for trainers and course teams, built with **FastAPI**, **Pydantic v2**, **SQLite**, and **`scikit-learn`** (TF-IDF + cosine similarity + connected-component clustering).
 
 ## Why Local-Only & Explainable
