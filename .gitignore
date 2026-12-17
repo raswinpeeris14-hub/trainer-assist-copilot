@@ -1,0 +1,51 @@
+# Virtual environment and editor metadata
+.venv/
+venv/
+.vscode/
+
+# Local secrets, logs, and SQLite database
+.env
+copilot.db
+copilot.db-journal
+copilot.db-wal
+copilot.db-shm
+*.log
+
+# Python bytecode, test caches, and build directories
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Explicitly allow template and dependency files
+!.env.example
+!requirements.txt
+
+# Local low-confidence query logs
+logs/
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Local data directories and SQLite artifacts
+Data/
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Local low-confidence logs and notebook checkpoints
+logs/
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+*.ipynb_checkpoints
