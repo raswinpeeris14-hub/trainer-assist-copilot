@@ -1,28 +1,27 @@
 import hmac
 import os
-from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, Header, HTTPException, status
 
+from dotenv import load_dotenv
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, status
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.clustering import get_doubt_clusters
 from app.ingestion import (
     RawBatchPayload,
     ingest_doubts_batch,
     ingest_notes_batch,
     ingest_quiz_batch,
 )
-from app.models import BatchUploadResponse, CopilotAskRequest, CopilotAskResponse
-from app.retrieval import answer_copilot_question
-
-from app.clustering import get_doubt_clusters
 from app.models import (
     BatchUploadResponse,
     CopilotAskRequest,
     CopilotAskResponse,
+    DifficultyLevel,
     DoubtClustersResponse,
+    QuizSuggestResponse,
 )
-
-from fastapi import Depends, FastAPI, Header, HTTPException, Query, status
-from app.models import DifficultyLevel, QuizSuggestResponse
 from app.quiz_suggester import suggest_quiz_questions
+from app.retrieval import answer_copilot_question
 
 load_dotenv()
 
@@ -30,6 +29,14 @@ app = FastAPI(
     title="Trainer-Assist Teaching Copilot",
     description="Local-only, explainable teaching copilot API with X-API-Key protection.",
     version="0.3.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 EXPECTED_API_KEY = (
